@@ -1,6 +1,11 @@
 {
   "dates": [
     {
+      "date": "2026-11-29",
+      "accept_count": 198,
+      "top_url": "https://github.com/pingcap/tidb/issues/73915"
+    },
+    {
       "date": "2026-11-28",
       "accept_count": 206,
       "top_url": "https://github.com/quickwit-oss/quickwit/issues/7063"
