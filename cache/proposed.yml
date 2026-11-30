@@ -49,3 +49,4 @@ proposed:
 - TheAlgorithms/C-Plus-Plus
 - dbcli/pgcli
 - codenotary/immudb
+- SeaQL/sea-orm
