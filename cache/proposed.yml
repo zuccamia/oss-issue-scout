@@ -50,3 +50,4 @@ proposed:
 - dbcli/pgcli
 - codenotary/immudb
 - SeaQL/sea-orm
+- Future-House/paper-qa
