@@ -17,3 +17,4 @@ watched:
 - rqlite/rqlite
 - googleapis/mcp-toolbox
 - quickwit-oss/quickwit
+- o19s/quepid
