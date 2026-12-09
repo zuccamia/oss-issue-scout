@@ -1,0 +1,83 @@
+name: demote-from-watched
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "owner/name to remove from watched.yml"
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  demote:
+    if: |
+      github.event_name == 'workflow_dispatch'
+      || (github.event.label.name == 'demote'
+          && github.event.sender.login == github.repository_owner)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE: ${{ github.event.issue.number }}
+      INPUT_REPO: ${{ inputs.repo }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve repo
+        run: |
+          if [ -n "$ISSUE" ]; then
+            repo=$(gh issue view "$ISSUE" --json body -q .body | sed -n 's/^repo:[[:space:]]*//p' | head -1)
+          else
+            repo="$INPUT_REPO"
+          fi
+          repo=$(printf '%s' "$repo" | tr -d '[:space:]')
+          if ! printf '%s' "$repo" | grep -Eq '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$'; then
+            msg="No valid 'repo: owner/name' found (got '$repo')."
+            if [ -n "$ISSUE" ]; then gh issue comment "$ISSUE" --body "$msg"; fi
+            echo "$msg"
+            exit 1
+          fi
+          echo "REPO=$repo" >> "$GITHUB_ENV"
+
+      # Demoted repos go into cache/proposed.yml, which discover already skips,
+      # so they aren't proposed again. Delete the line there to allow it.
+      - name: Remove from watched.yml
+        run: |
+          python3 - "$REPO" <<'PY'
+          import sys, yaml, pathlib
+          repo = sys.argv[1].lower()
+          p = pathlib.Path("watched.yml")
+          d = yaml.safe_load(p.read_text()) or {}
+          before = d.get("watched", [])
+          removed = [r for r in before if r.lower() == repo]
+          if not removed:
+              sys.exit(0)
+          d["watched"] = [r for r in before if r.lower() != repo]
+          p.write_text(yaml.safe_dump(d, sort_keys=False))
+
+          c = pathlib.Path("cache/proposed.yml")
+          pr = (yaml.safe_load(c.read_text()) if c.exists() else None) or {}
+          pr.setdefault("proposed", [])
+          if removed[0] not in pr["proposed"]:
+              pr["proposed"].append(removed[0])
+          c.write_text(yaml.safe_dump(pr, sort_keys=False))
+          PY
+
+      - name: Commit and close
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add watched.yml cache/proposed.yml
+          if git diff --staged --quiet; then
+            echo "$REPO is not in watched.yml."
+            if [ -n "$ISSUE" ]; then gh issue close "$ISSUE" --comment "$REPO is not in watched.yml."; fi
+          else
+            if [ -n "$ISSUE" ]; then src="from #$ISSUE"; else src="manual"; fi
+            git commit -m "demote: $REPO ($src)"
+            git push
+            if [ -n "$ISSUE" ]; then gh issue close "$ISSUE" --comment "Demoted."; fi
+          fi

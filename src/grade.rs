@@ -1,10 +1,10 @@
 use anyhow::{anyhow, Result};
 use serde::{Deserialize, Serialize};
 use std::fs;
-use std::io::Write;
+use std::io::{Read, Write};
 use std::process::{Command, Stdio};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Verdict {
@@ -21,10 +21,18 @@ pub struct Verdict {
 // pacing keeps a full run comfortably under a single window.
 const DELAY_BETWEEN_CALLS: Duration = Duration::from_secs(20);
 
-pub fn grade_batch(packets: &[(String, String)]) -> Result<Vec<Verdict>> {
+// A hung `claude` call would otherwise sail past the grade budget, since the
+// deadline is only checked between calls. Killed calls count as failures.
+const CALL_TIMEOUT: Duration = Duration::from_secs(10 * 60);
+
+pub fn grade_batch(packets: &[(String, String)], deadline: Instant) -> Result<Vec<Verdict>> {
     let skill = load_skill()?;
     let mut out = Vec::with_capacity(packets.len());
     for (i, (url, packet)) in packets.iter().enumerate() {
+        if Instant::now() >= deadline {
+            eprintln!("grade budget exhausted; {} left for next run", packets.len() - i);
+            break;
+        }
         eprintln!("grading {}/{}: {}", i + 1, packets.len(), url);
         match grade_one(&skill, url, packet) {
             Ok(v) => {
@@ -72,12 +80,32 @@ fn grade_one(skill: &str, url: &str, packet: &str) -> Result<Verdict> {
         .stdout(Stdio::piped())
         .stderr(Stdio::inherit())
         .spawn()?;
-    child.stdin.as_mut().unwrap().write_all(prompt.as_bytes())?;
-    let output = child.wait_with_output()?;
-    if !output.status.success() {
-        return Err(anyhow!("claude exited {:?}", output.status));
+    // Drain stdout on its own thread so a full pipe can't block the child
+    // while we poll it for the timeout.
+    let mut out_pipe = child.stdout.take().unwrap();
+    let reader = thread::spawn(move || {
+        let mut buf = Vec::new();
+        out_pipe.read_to_end(&mut buf).map(|_| buf)
+    });
+    child.stdin.take().unwrap().write_all(prompt.as_bytes())?;
+
+    let started = Instant::now();
+    let status = loop {
+        if let Some(status) = child.try_wait()? {
+            break status;
+        }
+        if started.elapsed() >= CALL_TIMEOUT {
+            let _ = child.kill();
+            let _ = child.wait();
+            return Err(anyhow!("claude timed out after {}s", CALL_TIMEOUT.as_secs()));
+        }
+        thread::sleep(Duration::from_secs(1));
+    };
+    let stdout_bytes = reader.join().map_err(|_| anyhow!("stdout reader panicked"))??;
+    if !status.success() {
+        return Err(anyhow!("claude exited {:?}", status));
     }
-    let stdout = String::from_utf8(output.stdout)?;
+    let stdout = String::from_utf8(stdout_bytes)?;
     let block = extract_last_json_block(&stdout).ok_or_else(|| {
         let tail: String = stdout.chars().rev().take(400).collect::<String>().chars().rev().collect();
         anyhow!("no fenced JSON block. claude stdout tail: ...{tail}")
@@ -97,4 +125,37 @@ fn extract_last_json_block(s: &str) -> Option<String> {
         rest = &after_newline[close + 3..];
     }
     last
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn extract_returns_none_without_a_json_block() {
+        assert_eq!(extract_last_json_block("no fences here"), None);
+        assert_eq!(extract_last_json_block("```\n{\"a\":1}\n```"), None, "untagged fence");
+    }
+
+    #[test]
+    fn extract_takes_the_last_block() {
+        let s = "draft:\n```json\n{\"v\":1}\n```\nfinal:\n```json\n{\"v\":2}\n```\ntrailing";
+        assert_eq!(extract_last_json_block(s).as_deref(), Some("{\"v\":2}\n"));
+    }
+
+    #[test]
+    fn extract_skips_text_on_the_fence_line() {
+        let s = "```json   \n{\"v\":1}\n```";
+        assert_eq!(extract_last_json_block(s).as_deref(), Some("{\"v\":1}\n"));
+    }
+
+    #[test]
+    fn verdict_parses_with_optional_fields_missing() {
+        let block = extract_last_json_block("```json\n{\"item\":\"u\",\"verdict\":\"accept\"}\n```").unwrap();
+        let v: Verdict = serde_json::from_str(&block).unwrap();
+        assert_eq!(v.item, "u");
+        assert_eq!(v.verdict, "accept");
+        assert!(v.checks.is_empty());
+        assert!(v.note.is_none());
+    }
 }

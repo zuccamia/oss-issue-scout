@@ -40,7 +40,7 @@ fn recency_score(pushed_at: Option<&String>) -> f64 {
     let Some(iso) = pushed_at else { return 0.0 };
     let Ok(t) = DateTime::parse_from_rfc3339(iso) else { return 0.0 };
     let age_days = (Utc::now() - t.with_timezone(&Utc)).num_days().max(0) as f64;
-    (-age_days / 30.0_f64.ln() * (2.0_f64.ln() / 30.0)).exp()
+    (-age_days * (2.0_f64.ln() / 30.0)).exp()
         .clamp(0.0, 1.0)
 }
 
@@ -76,7 +76,7 @@ fn rank_and_allocate(
     out.into_iter().map(|(r, h, _)| (r, h)).collect()
 }
 
-use oss_issue_scout::config;
+use oss_issue_scout::{config, notify};
 
 #[derive(Debug, Deserialize)]
 struct Discover {
@@ -122,7 +122,7 @@ fn search(q: &str) -> Result<SearchResult> {
     let tok = token()?;
     let url = format!(
         "https://api.github.com/search/repositories?q={}&sort=stars&order=desc&per_page=20",
-        urlencoding_encode(q)
+        notify::urlencode(q)
     );
     let resp = ureq::get(&url)
         .set("Authorization", &format!("Bearer {tok}"))
@@ -130,29 +130,6 @@ fn search(q: &str) -> Result<SearchResult> {
         .set("User-Agent", "oss-issue-scout-discover")
         .call()?;
     Ok(resp.into_json()?)
-}
-
-// Minimal percent-encoder for the parts we use; the full url crate is overkill here.
-fn urlencoding_encode(s: &str) -> String {
-    let mut out = String::new();
-    for c in s.chars() {
-        match c {
-            'a'..='z' | 'A'..='Z' | '0'..='9' | '-' | '_' | '.' | '~' => out.push(c),
-            _ => {
-                let mut buf = [0u8; 4];
-                for &b in c.encode_utf8(&mut buf).as_bytes() {
-                    out.push_str(&format!("%{b:02X}"));
-                }
-            }
-        }
-    }
-    out
-}
-
-fn promote_link(repo_url_slug: &str, repo: &str) -> String {
-    let title = urlencoding_encode(&format!("[promote] {repo}"));
-    let body = urlencoding_encode(&format!("repo: {repo}"));
-    format!("https://github.com/{repo_url_slug}/issues/new?title={title}&body={body}&labels=promote")
 }
 
 fn slack_notify(text: &str) -> Result<()> {
@@ -236,7 +213,7 @@ fn main() -> Result<()> {
         msg.push_str(&format!(
             "\n{}. <https://github.com/{}|*{}*> — {} · {}★ · {} open issues · pushed {}{}\n   _{}_ | <{}|watch>\n",
             i + 1, r.full_name, r.full_name, lang, r.stargazers_count, r.open_issues_count, pushed, hits_note, desc,
-            promote_link(&scout_repo, &r.full_name)
+            notify::label_issue_link(&scout_repo, "promote", &r.full_name)
         ));
     }
 
@@ -248,4 +225,77 @@ fn main() -> Result<()> {
     proposed.extend(proposals.iter().map(|(r, _)| r.full_name.clone()));
     save_proposed(proposed)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::HashMap;
+
+    fn days_ago(n: i64) -> String {
+        (Utc::now() - Duration::days(n)).to_rfc3339()
+    }
+
+    fn repo(name: &str, lang: Option<&str>, stars: u32, pushed_days_ago: i64) -> Repo {
+        Repo {
+            full_name: name.into(),
+            stargazers_count: stars,
+            description: None,
+            language: lang.map(String::from),
+            open_issues_count: 0,
+            pushed_at: Some(days_ago(pushed_days_ago)),
+        }
+    }
+
+    #[test]
+    fn recency_is_zero_for_missing_or_bad_dates() {
+        assert_eq!(recency_score(None), 0.0);
+        assert_eq!(recency_score(Some(&"yesterday".to_string())), 0.0);
+    }
+
+    #[test]
+    fn recency_is_one_for_now_and_future() {
+        assert!((recency_score(Some(&days_ago(0))) - 1.0).abs() < 1e-9);
+        assert!((recency_score(Some(&days_ago(-5))) - 1.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn recency_falls_with_age() {
+        let s = |n| recency_score(Some(&days_ago(n)));
+        assert!(s(0) > s(30) && s(30) > s(90) && s(90) > s(365));
+    }
+
+    // Values from the doc comment on recency_score.
+    #[test]
+    fn recency_matches_documented_half_life() {
+        let s = |n| recency_score(Some(&days_ago(n)));
+        assert!((s(30) - 0.5).abs() < 0.01, "30d: {}", s(30));
+        assert!((s(90) - 0.125).abs() < 0.01, "90d: {}", s(90));
+    }
+
+    #[test]
+    fn score_adds_stars_hits_and_recency() {
+        let r = repo("o/r", Some("Rust"), 99, 0);
+        // log10(100) * 0.4 = 0.8, plus recency 1.0.
+        assert!((score(&r, 1) - 1.8).abs() < 1e-9);
+        // Each extra topic hit adds 0.5.
+        assert!((score(&r, 3) - 2.8).abs() < 1e-9);
+        assert!((score(&r, 0) - 1.8).abs() < 1e-9, "zero hits get no penalty");
+    }
+
+    #[test]
+    fn rank_caps_each_language_then_takes_top_scores() {
+        let hits: HashMap<String, (Repo, u32)> = [
+            repo("py/a", Some("Python"), 10_000, 0),
+            repo("py/b", Some("Python"), 9_000, 0),
+            repo("py/c", Some("Python"), 8_000, 0),
+            repo("rs/a", Some("Rust"), 100, 0),
+            repo("none/a", None, 50, 0),
+        ].into_iter().map(|r| (r.full_name.clone(), (r, 1))).collect();
+
+        let names = |v: Vec<(Repo, u32)>| v.into_iter().map(|(r, _)| r.full_name).collect::<Vec<_>>();
+        assert_eq!(names(rank_and_allocate(hits.clone(), 1, 10)), vec!["py/a", "rs/a", "none/a"]);
+        assert_eq!(names(rank_and_allocate(hits.clone(), 2, 3)), vec!["py/a", "py/b", "rs/a"]);
+        assert_eq!(names(rank_and_allocate(hits, 3, 1)), vec!["py/a"]);
+    }
 }

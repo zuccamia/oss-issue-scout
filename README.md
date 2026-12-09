@@ -14,6 +14,14 @@ GitHub Pages serves docs/
 
 Click a Slack promote link → GitHub issue with `promote` label → `promote-to-watched` workflow appends to `watched.yml` → next day's scout picks it up.
 
+To drop a repo, open "Watched repos" on the site and click its demote link (opens an issue with the `demote` label), or run it directly:
+
+```bash
+gh workflow run demote.yml -f repo=owner/name
+```
+
+`demote-from-watched` removes it from `watched.yml` and adds it to `cache/proposed.yml` so discover won't propose it again (delete that line to allow it).
+
 ## Setup
 
 Requirements: `claude` CLI (locally, for testing), Rust toolchain.
