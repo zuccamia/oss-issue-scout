@@ -58,3 +58,4 @@ proposed:
 - cantino/mcfly
 - o19s/quepid
 - rerun-io/rerun
+- apache/opendal
