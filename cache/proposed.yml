@@ -59,3 +59,4 @@ proposed:
 - o19s/quepid
 - rerun-io/rerun
 - apache/opendal
+- ydb-platform/ydb
