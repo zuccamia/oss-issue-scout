@@ -1,6 +1,11 @@
 {
   "dates": [
     {
+      "date": "2026-12-11",
+      "accept_count": 310,
+      "top_url": "https://github.com/googleapis/mcp-toolbox/issues/4805"
+    },
+    {
       "date": "2026-12-10",
       "accept_count": 321,
       "top_url": "https://github.com/dolthub/dolt/issues/12890"
