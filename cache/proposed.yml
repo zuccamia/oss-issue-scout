@@ -60,3 +60,4 @@ proposed:
 - rerun-io/rerun
 - apache/opendal
 - ydb-platform/ydb
+- elastic/elasticsearch-py
