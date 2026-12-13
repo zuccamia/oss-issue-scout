@@ -61,3 +61,4 @@ proposed:
 - apache/opendal
 - ydb-platform/ydb
 - elastic/elasticsearch-py
+- prest/prest
