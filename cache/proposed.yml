@@ -63,3 +63,4 @@ proposed:
 - elastic/elasticsearch-py
 - prest/prest
 - apache/kvrocks
+- slatedb/slatedb
