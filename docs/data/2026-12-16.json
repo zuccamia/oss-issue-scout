@@ -2,6 +2,277 @@
   "date": "2026-12-16",
   "accepts": [
     {
+      "url": "https://github.com/apache/datafusion/issues/28388",
+      "repo": "apache/datafusion",
+      "number": 28388,
+      "title": "Recursive query with a TopK can lose rows when a LIMIT ends an iteration early",
+      "labels": [
+        "bug",
+        "regression"
+      ],
+      "updated_at": "2026-12-16T16:17:13Z",
+      "comment_count": 1,
+      "has_comments": true
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/51650",
+      "repo": "pingcap/tidb",
+      "number": 51650,
+      "title": "Support MySQL 8.0.19 feature - aliases in the values and the set clause of insert into ... on duplicate key update",
+      "labels": [
+        "type/compatibility",
+        "type/feature-request",
+        "compatibility-mysql80"
+      ],
+      "updated_at": "2026-12-16T15:55:37Z",
+      "comment_count": 5,
+      "has_comments": true
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74633",
+      "repo": "pingcap/tidb",
+      "number": 74633,
+      "title": "executor: information_schema.partitions.PARTITION_EXPRESSION does not escape backticks in column names; text is not valid SQL",
+      "labels": [
+        "type/bug",
+        "contribution",
+        "sig/sql-infra",
+        "severity/moderate"
+      ],
+      "updated_at": "2026-12-16T15:51:48Z",
+      "comment_count": 3,
+      "has_comments": true
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74651",
+      "repo": "pingcap/tidb",
+      "number": 74651,
+      "title": "executor: SHOW FULL COLUMNS reports PRI for a view column inherited from the base table's primary key",
+      "labels": [
+        "type/bug",
+        "contribution",
+        "sig/sql-infra",
+        "severity/moderate"
+      ],
+      "updated_at": "2026-12-16T15:51:46Z",
+      "comment_count": 3,
+      "has_comments": true
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74650",
+      "repo": "pingcap/tidb",
+      "number": 74650,
+      "title": "executor: SHOW CREATE VIEW drops WITH LOCAL CHECK OPTION; replaying the text silently changes check_option from LOCAL to CASCADED",
+      "labels": [
+        "type/bug",
+        "contribution",
+        "sig/sql-infra",
+        "severity/moderate"
+      ],
+      "updated_at": "2026-12-16T15:51:44Z",
+      "comment_count": 3,
+      "has_comments": true
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74815",
+      "repo": "pingcap/tidb",
+      "number": 74815,
+      "title": "planner: cached row IN and NOT IN lose UNKNOWN after rebinding an integer parameter to a typed NULL",
+      "labels": [
+        "type/bug",
+        "sig/planner",
+        "severity/major",
+        "may-affects-8.1",
+        "impact/wrong-result",
+        "may-affects-8.5",
+        "may-affects-26.3",
+        "may-affects-25.10",
+        "may-affects-26.9"
+      ],
+      "updated_at": "2026-12-16T11:43:12Z",
+      "comment_count": 2,
+      "has_comments": true
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74816",
+      "repo": "pingcap/tidb",
+      "number": 74816,
+      "title": "executor: optimized hash join hits index out of range when a cached probe key becomes NULL after rebinding DIV parameter",
+      "labels": [
+        "type/bug",
+        "sig/execution",
+        "severity/major",
+        "component/executor",
+        "may-affects-8.1",
+        "may-affects-8.5",
+        "may-affects-26.3",
+        "may-affects-25.10",
+        "may-affects-26.9"
+      ],
+      "updated_at": "2026-12-16T11:43:02Z",
+      "comment_count": 2,
+      "has_comments": true
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74817",
+      "repo": "pingcap/tidb",
+      "number": 74817,
+      "title": "planner: cached NOT IN returns an extra row after switching tidb_hash_join_version from optimized to legacy",
+      "labels": [
+        "type/bug",
+        "sig/planner",
+        "severity/major",
+        "may-affects-8.1",
+        "impact/wrong-result",
+        "may-affects-8.5",
+        "may-affects-26.3",
+        "may-affects-25.10",
+        "may-affects-26.9"
+      ],
+      "updated_at": "2026-12-16T11:42:52Z",
+      "comment_count": 2,
+      "has_comments": true
+    },
+    {
+      "url": "https://github.com/quickwit-oss/quickwit/issues/7174",
+      "repo": "quickwit-oss/quickwit",
+      "number": 7174,
+      "title": "Replace hardcoded personal path with dynamic repo root in fmt skill",
+      "labels": [
+        "area:ci",
+        "needs-triage"
+      ],
+      "updated_at": "2026-12-16T10:57:42Z",
+      "comment_count": 0,
+      "has_comments": false
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74818",
+      "repo": "pingcap/tidb",
+      "number": 74818,
+      "title": "planner: `LogicalLock.PushDownTopN` skips child recursion when topN is nil, blocking TopN/Limit pushdown under FOR UPDATE",
+      "labels": [
+        "type/bug",
+        "sig/planner",
+        "severity/minor",
+        "found-by-ai"
+      ],
+      "updated_at": "2026-12-16T09:45:48Z",
+      "comment_count": 1,
+      "has_comments": true
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74801",
+      "repo": "pingcap/tidb",
+      "number": 74801,
+      "title": "Wrong result: LEFT JOIN LATERAL skips inner evaluation for an outer COUNT over empty input",
+      "labels": [
+        "type/bug",
+        "sig/execution",
+        "severity/major",
+        "may-affects-8.1",
+        "may-affects-8.5",
+        "may-affects-26.3",
+        "may-affects-25.10",
+        "may-affects-26.9"
+      ],
+      "updated_at": "2026-12-16T08:42:54Z",
+      "comment_count": 3,
+      "has_comments": true
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74813",
+      "repo": "pingcap/tidb",
+      "number": 74813,
+      "title": "executor: PointGet and BatchPointGet reads are omitted from tidb_keys_examined",
+      "labels": [
+        "type/bug",
+        "type/regression",
+        "severity/minor",
+        "component/executor"
+      ],
+      "updated_at": "2026-12-16T08:00:10Z",
+      "comment_count": 1,
+      "has_comments": true
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74811",
+      "repo": "pingcap/tidb",
+      "number": 74811,
+      "title": "ddl: multi-schema change skips owner-side materialized view MIN/MAX covering index check",
+      "labels": [
+        "type/bug",
+        "severity/moderate",
+        "component/ddl",
+        "may-affects-8.1",
+        "may-affects-8.5",
+        "found-by-ai",
+        "may-affects-26.3",
+        "may-affects-25.10",
+        "may-affects-26.9"
+      ],
+      "updated_at": "2026-12-16T07:23:51Z",
+      "comment_count": 0,
+      "has_comments": false
+    },
+    {
+      "url": "https://github.com/dragonflydb/dragonfly/issues/8985",
+      "repo": "dragonflydb/dragonfly",
+      "number": 8985,
+      "title": "Tiered Storage: Distinguish grow failure from capacity reached vs IO failure",
+      "labels": [
+        "enhancement"
+      ],
+      "updated_at": "2026-12-16T07:20:43Z",
+      "comment_count": 0,
+      "has_comments": false
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74808",
+      "repo": "pingcap/tidb",
+      "number": 74808,
+      "title": "ddl: DROP FOREIGN KEY in multi-schema change is not rolled back when a later sub-job fails",
+      "labels": [
+        "type/bug",
+        "severity/major",
+        "component/ddl",
+        "may-affects-8.1",
+        "may-affects-8.5",
+        "found-by-ai",
+        "may-affects-26.3",
+        "may-affects-25.10",
+        "may-affects-26.9"
+      ],
+      "updated_at": "2026-12-16T07:14:17Z",
+      "comment_count": 0,
+      "has_comments": false
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/28325",
+      "repo": "apache/datafusion",
+      "number": 28325,
+      "title": "WITH NULL (SELECT 1) ... INTERSECT ... hits \"Internal error: Physical input schema should be the same as the one converted from\"",
+      "labels": [
+        "bug"
+      ],
+      "updated_at": "2026-12-16T05:06:30Z",
+      "comment_count": 1,
+      "has_comments": true
+    },
+    {
+      "url": "https://github.com/ClickHouse/clickhouse-rs/issues/619",
+      "repo": "ClickHouse/clickhouse-rs",
+      "number": 619,
+      "title": "Inserter: with insert_deduplication_token, only the first INSERT is stored, and commit() and end() report all rows",
+      "labels": [
+        "bug",
+        "queries"
+      ],
+      "updated_at": "2026-12-16T05:04:48Z",
+      "comment_count": 1,
+      "has_comments": true
+    },
+    {
       "url": "https://github.com/apache/datafusion/issues/28326",
       "repo": "apache/datafusion",
       "number": 28326,
@@ -85,22 +356,6 @@
       "has_comments": true
     },
     {
-      "url": "https://github.com/dolthub/dolt/issues/12953",
-      "repo": "dolthub/dolt",
-      "number": 12953,
-      "title": "nbs: data races and leaked sources in rotatingGCCopier.cancel and newlyWrittenSources.append",
-      "labels": [
-        "bug",
-        "concurrency",
-        "good repro",
-        "customer issue",
-        "garbage collection"
-      ],
-      "updated_at": "2026-12-15T18:46:55Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
       "url": "https://github.com/dolthub/dolt/issues/12952",
       "repo": "dolthub/dolt",
       "number": 12952,
@@ -115,140 +370,6 @@
       "has_comments": false
     },
     {
-      "url": "https://github.com/apache/datafusion/issues/28358",
-      "repo": "apache/datafusion",
-      "number": 28358,
-      "title": "ClickBench queries exceed their configured pool size",
-      "labels": [
-        "bug"
-      ],
-      "updated_at": "2026-12-15T18:12:58Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/18471",
-      "repo": "apache/datafusion",
-      "number": 18471,
-      "title": "`datafusion-cli` requires more than 8GB to build",
-      "labels": [
-        "bug"
-      ],
-      "updated_at": "2026-12-15T18:02:02Z",
-      "comment_count": 2,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/23412",
-      "repo": "apache/datafusion",
-      "number": 23412,
-      "title": "Support reduced dependency graph size for datafusion-cli",
-      "labels": [
-        "enhancement"
-      ],
-      "updated_at": "2026-12-15T18:01:59Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/14588",
-      "repo": "apache/datafusion",
-      "number": 14588,
-      "title": "Custom CLI Mode with Manual ```import``` for Functions",
-      "labels": [
-        "enhancement"
-      ],
-      "updated_at": "2026-12-15T18:01:58Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/21159",
-      "repo": "apache/datafusion",
-      "number": 21159,
-      "title": "Change datafusion-cli file access to use mmap",
-      "labels": [
-        "enhancement"
-      ],
-      "updated_at": "2026-12-15T18:01:50Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/23321",
-      "repo": "apache/datafusion",
-      "number": 23321,
-      "title": "CLI utility does not check expiration of AWS credentials",
-      "labels": [
-        "bug"
-      ],
-      "updated_at": "2026-12-15T18:01:48Z",
-      "comment_count": 2,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/18232",
-      "repo": "apache/datafusion",
-      "number": 18232,
-      "title": "Improve duration accounting in datafusion-cli's instrumented object store",
-      "labels": [
-        "enhancement"
-      ],
-      "updated_at": "2026-12-15T18:01:47Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/15596",
-      "repo": "apache/datafusion",
-      "number": 15596,
-      "title": "Use a pager for query results in datafusion-cli",
-      "labels": [
-        "enhancement"
-      ],
-      "updated_at": "2026-12-15T18:01:41Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/6267",
-      "repo": "apache/datafusion",
-      "number": 6267,
-      "title": "More intuitive CLI query parsing error reporting",
-      "labels": [
-        "enhancement"
-      ],
-      "updated_at": "2026-12-15T18:01:34Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/8701",
-      "repo": "apache/datafusion",
-      "number": 8701,
-      "title": "datafusion-cli: implement syntax highlighting for keywords/literals",
-      "labels": [
-        "enhancement"
-      ],
-      "updated_at": "2026-12-15T18:01:32Z",
-      "comment_count": 4,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/ClickHouse/clickhouse-connect/issues/1480",
-      "repo": "ClickHouse/clickhouse-connect",
-      "number": 1480,
-      "title": "Sync client: http_proxy is ignored on the https interface when ca_cert, server_host_name, client_cert or verify=False is set",
-      "labels": [
-        "bug",
-        "documentation",
-        "connectivity"
-      ],
-      "updated_at": "2026-12-15T15:27:22Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
       "url": "https://github.com/ClickHouse/clickhouse-connect/issues/1479",
       "repo": "ClickHouse/clickhouse-connect",
       "number": 1479,
@@ -258,1077 +379,6 @@
         "api-diagnostics"
       ],
       "updated_at": "2026-12-15T14:51:03Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/37774",
-      "repo": "pingcap/tidb",
-      "number": 37774,
-      "title": "Lightning: parse bit string exported as Parquet from Aurora error",
-      "labels": [
-        "type/bug",
-        "severity/moderate",
-        "component/lightning",
-        "may-affects-4.0",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "may-affects-5.0",
-        "may-affects-6.0",
-        "may-affects-6.2",
-        "affects-6.3"
-      ],
-      "updated_at": "2026-12-15T14:06:02Z",
-      "comment_count": 5,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/39972",
-      "repo": "pingcap/tidb",
-      "number": 39972,
-      "title": "UPDATE statement with CAST() reports an error in the transaction",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "sig/transaction",
-        "severity/moderate",
-        "may-affects-4.0",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "may-affects-5.0",
-        "may-affects-6.0",
-        "may-affects-6.2",
-        "may-affects-6.3",
-        "may-affects-6.4"
-      ],
-      "updated_at": "2026-12-15T14:04:18Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/40012",
-      "repo": "pingcap/tidb",
-      "number": 40012,
-      "title": "Logical bug: numeric format changed after relaxing HAVING condition [v6.0.0, v6.4.0]",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/moderate",
-        "may-affects-4.0",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "may-affects-5.0",
-        "may-affects-6.0",
-        "may-affects-6.2",
-        "may-affects-6.3",
-        "may-affects-6.4"
-      ],
-      "updated_at": "2026-12-15T14:04:14Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/39980",
-      "repo": "pingcap/tidb",
-      "number": 39980,
-      "title": "Lightning should check row limitation before importing",
-      "labels": [
-        "type/bug",
-        "severity/moderate",
-        "component/lightning",
-        "may-affects-4.0",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "may-affects-5.0",
-        "may-affects-6.0",
-        "may-affects-6.2",
-        "may-affects-6.3",
-        "may-affects-6.4"
-      ],
-      "updated_at": "2026-12-15T14:03:49Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/37732",
-      "repo": "pingcap/tidb",
-      "number": 37732,
-      "title": "when turning off tidb_rc_read_check_ts, the isolation of current transaction is not reset",
-      "labels": [
-        "type/bug",
-        "sig/transaction",
-        "severity/moderate",
-        "may-affects-6.0",
-        "may-affects-6.2",
-        "affects-6.3",
-        "affects-6.4",
-        "affects-6.5"
-      ],
-      "updated_at": "2026-12-15T14:03:28Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/39976",
-      "repo": "pingcap/tidb",
-      "number": 39976,
-      "title": "DELETE statement execution results are inconsistent within and outside a transaction",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "sig/transaction",
-        "severity/minor",
-        "may-affects-4.0",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "may-affects-5.0",
-        "may-affects-6.0",
-        "may-affects-6.2",
-        "may-affects-6.3",
-        "may-affects-6.4"
-      ],
-      "updated_at": "2026-12-15T14:02:52Z",
-      "comment_count": 2,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/37804",
-      "repo": "pingcap/tidb",
-      "number": 37804,
-      "title": "TiDB schema diff is wrong",
-      "labels": [
-        "type/bug",
-        "severity/minor",
-        "component/tiflash",
-        "component/br",
-        "may-affects-6.0",
-        "may-affects-6.2",
-        "affects-6.3",
-        "affects-6.4",
-        "affects-6.5",
-        "affects-6.6",
-        "affects-7.0",
-        "affects-7.1"
-      ],
-      "updated_at": "2026-12-15T14:02:00Z",
-      "comment_count": 9,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/41230",
-      "repo": "pingcap/tidb",
-      "number": 41230,
-      "title": " a compatibility difference for CONVERT with MySQL",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-4.0",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "may-affects-5.0",
-        "may-affects-6.0",
-        "may-affects-6.2",
-        "may-affects-6.3",
-        "may-affects-6.4",
-        "affects-6.5",
-        "may-affects-6.6",
-        "affects-7.0",
-        "affects-7.1",
-        "affects-7.5",
-        "affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:58:48Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/41937",
-      "repo": "pingcap/tidb",
-      "number": 41937,
-      "title": "Incorrect query result",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-4.0",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "may-affects-5.0",
-        "affects-6.5",
-        "affects-7.0",
-        "affects-7.1",
-        "affects-7.5",
-        "affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:58:44Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/42398",
-      "repo": "pingcap/tidb",
-      "number": 42398,
-      "title": "indexmerge exits slowly when `Out Of Memory Quota` panic is triggered",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-4.0",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "may-affects-5.0",
-        "affects-6.5",
-        "affects-7.1",
-        "affects-7.5",
-        "affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:58:41Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/38783",
-      "repo": "pingcap/tidb",
-      "number": 38783,
-      "title": "DATA RACE on the MemTracker",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-4.0",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "may-affects-5.0",
-        "may-affects-6.0",
-        "may-affects-6.2",
-        "may-affects-6.3",
-        "affects-6.4",
-        "affects-6.5",
-        "affects-6.6",
-        "affects-7.0",
-        "affects-7.1",
-        "affects-7.5",
-        "affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:58:34Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/35682",
-      "repo": "pingcap/tidb",
-      "number": 35682,
-      "title": "Pessimistic transaction may lock unused key as primary when the first DML fails",
-      "labels": [
-        "type/bug",
-        "sig/transaction",
-        "severity/major",
-        "may-affects-4.0",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "may-affects-5.0",
-        "may-affects-6.0",
-        "affects-6.2",
-        "affects-6.3",
-        "affects-6.4",
-        "affects-6.5",
-        "affects-6.6",
-        "affects-7.0",
-        "affects-7.1",
-        "affects-7.5",
-        "affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:58:23Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/41955",
-      "repo": "pingcap/tidb",
-      "number": 41955,
-      "title": "the jepsen case append-optimistic-predicate-follower-neterr failed",
-      "labels": [
-        "type/bug",
-        "sig/transaction",
-        "severity/major",
-        "may-affects-4.0",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "may-affects-5.0",
-        "affects-6.5",
-        "affects-7.0",
-        "affects-7.1",
-        "affects-7.5",
-        "affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:58:16Z",
-      "comment_count": 2,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/39961",
-      "repo": "pingcap/tidb",
-      "number": 39961,
-      "title": "mutiple lightning parall import failed for Table 'lightning_metadata.task_meta' doesn't exist",
-      "labels": [
-        "type/bug",
-        "severity/major",
-        "component/lightning",
-        "may-affects-4.0",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "may-affects-5.0",
-        "may-affects-6.0",
-        "may-affects-6.2",
-        "may-affects-6.3",
-        "may-affects-6.4",
-        "affects-6.6",
-        "affects-7.0",
-        "affects-7.1",
-        "affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:58:05Z",
-      "comment_count": 6,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/61664",
-      "repo": "pingcap/tidb",
-      "number": 61664,
-      "title": "Unexpected Result in Windows Function inTiFlash",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "fuzz/sqlancer",
-        "may-affects-8.1",
-        "impact/wrong-result",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:57:11Z",
-      "comment_count": 3,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/44929",
-      "repo": "pingcap/tidb",
-      "number": 44929,
-      "title": "Incompatible query results with MySQL",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/minor",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4"
-      ],
-      "updated_at": "2026-12-15T13:55:16Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/45045",
-      "repo": "pingcap/tidb",
-      "number": 45045,
-      "title": "the memory of tidb keep increasing and qps drop more than 60% after simulate pd leader network partition ",
-      "labels": [
-        "type/enhancement",
-        "component/executor",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "affects-7.3",
-        "affects-7.4"
-      ],
-      "updated_at": "2026-12-15T13:53:32Z",
-      "comment_count": 3,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/45280",
-      "repo": "pingcap/tidb",
-      "number": 45280,
-      "title": "br: br meet error [tikv:8249]Unknown resource group 'default'",
-      "labels": [
-        "type/bug",
-        "severity/moderate",
-        "component/br",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "affects-8.1"
-      ],
-      "updated_at": "2026-12-15T13:51:55Z",
-      "comment_count": 4,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/46599",
-      "repo": "pingcap/tidb",
-      "number": 46599,
-      "title": "Unexpected Results in TiFlash",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "component/tiflash",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "fuzz/sqlancer",
-        "affects-7.5",
-        "affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:50:37Z",
-      "comment_count": 8,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/48501",
-      "repo": "pingcap/tidb",
-      "number": 48501,
-      "title": "*: incorrect result when invalid `DATE` conversion in `WHERE` condition",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "affects-7.5",
-        "affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:50:33Z",
-      "comment_count": 4,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/44046",
-      "repo": "pingcap/tidb",
-      "number": 44046,
-      "title": "tidb version v6.5.0  tikv node  cdc memory increasing  evoke oom",
-      "labels": [
-        "type/bug",
-        "severity/major",
-        "component/ticdc",
-        "may-affects-5.1",
-        "may-affects-5.2",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "affects-7.5",
-        "affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:50:26Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/47509",
-      "repo": "pingcap/tidb",
-      "number": 47509,
-      "title": "[Dynamic Regions]  split-table flag in TiDB should be disabled when partitioned raft kv is enabled",
-      "labels": [
-        "type/bug",
-        "component/tikv",
-        "severity/major",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "affects-7.5",
-        "affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:50:23Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/58508",
-      "repo": "pingcap/tidb",
-      "number": 58508,
-      "title": "Region is not balanced when Lighting import million tables",
-      "labels": [
-        "type/bug",
-        "severity/major",
-        "component/lightning",
-        "may-affects-5.4",
-        "may-affects-8.1"
-      ],
-      "updated_at": "2026-12-15T13:47:23Z",
-      "comment_count": 2,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/48634",
-      "repo": "pingcap/tidb",
-      "number": 48634,
-      "title": "add index task state show cancelled but actually succeed when inject ddl owner network partition with global sort",
-      "labels": [
-        "type/bug",
-        "severity/major",
-        "may-affects-5.3",
-        "may-affects-5.4",
-        "component/ddl",
-        "affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:46:32Z",
-      "comment_count": 2,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/60586",
-      "repo": "pingcap/tidb",
-      "number": 60586,
-      "title": "Unexpected Result by NOT LIKE and BINARY",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "fuzz/sqlancer",
-        "may-affects-8.1",
-        "impact/wrong-result",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:46:03Z",
-      "comment_count": 2,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/58807",
-      "repo": "pingcap/tidb",
-      "number": 58807,
-      "title": "during add index on DXF, sst are ingested to L0, triggers ServerIsBusy and keeps failing/retrying",
-      "labels": [
-        "type/bug",
-        "severity/moderate",
-        "may-affects-5.4",
-        "component/ddl",
-        "affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:45:20Z",
-      "comment_count": 10,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/61497",
-      "repo": "pingcap/tidb",
-      "number": 61497,
-      "title": "TiKV crashes with overflow on BIGINT_MIN % -1 while TiFlash returns empty set",
-      "labels": [
-        "type/bug",
-        "component/tikv",
-        "severity/major",
-        "may-affects-8.1",
-        "impact/crash",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:45:16Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/59025",
-      "repo": "pingcap/tidb",
-      "number": 59025,
-      "title": "Crash error in TiDB",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "impact/panic",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:45:13Z",
-      "comment_count": 4,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/61449",
-      "repo": "pingcap/tidb",
-      "number": 61449,
-      "title": "TiKV and TiFlash Return Different Results for Query with Bitwise Shift (<<) and BETWEEN",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:45:09Z",
-      "comment_count": 4,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/61104",
-      "repo": "pingcap/tidb",
-      "number": 61104,
-      "title": "NUMA-Aware Memory Control Failure: Global Memory Controller Ignores NUMA Node Constraints, Causing TiDB OOM",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-8.1",
-        "impact/oom",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:44:39Z",
-      "comment_count": 5,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/60609",
-      "repo": "pingcap/tidb",
-      "number": 60609,
-      "title": "sql returns incorrect msg: Column 'xx' in field list is ambiguous",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:44:10Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/60960",
-      "repo": "pingcap/tidb",
-      "number": 60960,
-      "title": "Unexpected Result for RIGHT() function in MPP Execution",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "component/tiflash",
-        "fuzz/sqlancer",
-        "may-affects-8.1",
-        "impact/inconsistency",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:43:48Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/60428",
-      "repo": "pingcap/tidb",
-      "number": 60428,
-      "title": "[FATAL] [lib.rs:479] [\"range end index 3 out of range for slice of length 1\"]",
-      "labels": [
-        "type/bug",
-        "component/tikv",
-        "severity/major",
-        "may-affects-8.1",
-        "impact/crash",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:42:57Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/74774",
-      "repo": "pingcap/tidb",
-      "number": 74774,
-      "title": "store/copr, server: client disconnect does not interrupt in-flight Coprocessor / BatchCoprocessor waits, holding token-limit slots until slow RPCs return",
-      "labels": [
-        "type/bug",
-        "type/performance",
-        "sig/execution",
-        "severity/major"
-      ],
-      "updated_at": "2026-12-15T13:42:55Z",
-      "comment_count": 2,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/55609",
-      "repo": "pingcap/tidb",
-      "number": 55609,
-      "title": "Br backup consumes mounts of time and gererates too many small files in million tables scenario",
-      "labels": [
-        "type/bug",
-        "severity/major",
-        "component/br",
-        "feature/developing",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:42:47Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/60203",
-      "repo": "pingcap/tidb",
-      "number": 60203,
-      "title": "br: checksum too slow after restore 1 million tables",
-      "labels": [
-        "type/bug",
-        "severity/major",
-        "component/br",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:42:32Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/60095",
-      "repo": "pingcap/tidb",
-      "number": 60095,
-      "title": "Cast double as datetime bug and adding expression causes different result",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:42:11Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/60087",
-      "repo": "pingcap/tidb",
-      "number": 60087,
-      "title": "Incorrect Join Result After adding an additional true expression",
-      "labels": [
-        "type/bug",
-        "sig/planner",
-        "severity/major",
-        "may-affects-8.1",
-        "impact/wrong-result",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:42:04Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/59735",
-      "repo": "pingcap/tidb",
-      "number": 59735,
-      "title": "add-index report \"Failed to split region ranges: cannot find region in range\"",
-      "labels": [
-        "type/bug",
-        "severity/major",
-        "component/ddl",
-        "affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:41:27Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/58437",
-      "repo": "pingcap/tidb",
-      "number": 58437,
-      "title": "add index failed with error [Lightning:Config:ErrInvalidSortedKVDir]invalid sorted-kv-dir '/var/lib/tidb-data/tmp_ddl-4000/687' for local backend, please change the config or delete the path: mkdir /var/lib/tidb-data/tmp_ddl-4000/687: no such file or directory\"] when injection tidb temp-dir io delay 1s",
-      "labels": [
-        "type/bug",
-        "severity/major",
-        "may-affects-5.4",
-        "component/ddl",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:41:24Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/59673",
-      "repo": "pingcap/tidb",
-      "number": 59673,
-      "title": "I create a cluster with 2M users, and use BR to backup / restore it, meet error",
-      "labels": [
-        "type/bug",
-        "severity/major",
-        "component/br",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:41:20Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/59480",
-      "repo": "pingcap/tidb",
-      "number": 59480,
-      "title": "TiFlash cannot execute normally when using ELT function",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:41:17Z",
-      "comment_count": 2,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/59056",
-      "repo": "pingcap/tidb",
-      "number": 59056,
-      "title": "Tables in `test` DB may not be able to be dropped after point restore.",
-      "labels": [
-        "type/bug",
-        "severity/major",
-        "component/br",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:41:02Z",
-      "comment_count": 1,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/58762",
-      "repo": "pingcap/tidb",
-      "number": 58762,
-      "title": "Get unexpected error when executing nested subquery",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:40:44Z",
-      "comment_count": 2,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/58792",
-      "repo": "pingcap/tidb",
-      "number": 58792,
-      "title": "Bug in Cast char to YEAR",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:40:41Z",
-      "comment_count": 2,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/58879",
-      "repo": "pingcap/tidb",
-      "number": 58879,
-      "title": "Window function returns incorrect result",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "impact/wrong-result",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:40:30Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/58639",
-      "repo": "pingcap/tidb",
-      "number": 58639,
-      "title": "br: flaky int test br_cache_table",
-      "labels": [
-        "type/bug",
-        "component/test",
-        "severity/major",
-        "component/br",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:40:12Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/57731",
-      "repo": "pingcap/tidb",
-      "number": 57731,
-      "title": "TiFlash Bitwise Inversion function behaves differently with tidb and tikv",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:39:00Z",
-      "comment_count": 3,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/57851",
-      "repo": "pingcap/tidb",
-      "number": 57851,
-      "title": "TiFlash may treats float32 constant value as 0 when type mismatches",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:38:56Z",
-      "comment_count": 4,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/57856",
-      "repo": "pingcap/tidb",
-      "number": 57856,
-      "title": "TiFlash pow/power function doesn't return null when invalid arguments",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:38:52Z",
-      "comment_count": 4,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/56477",
-      "repo": "pingcap/tidb",
-      "number": 56477,
-      "title": "assertion failed when updating the vector column",
-      "labels": [
-        "type/bug",
-        "sig/transaction",
-        "severity/major",
-        "may-affects-5.4",
-        "fuzz/randomtest",
-        "may-affects-8.1",
-        "affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:38:48Z",
-      "comment_count": 12,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/57862",
-      "repo": "pingcap/tidb",
-      "number": 57862,
-      "title": "Inconsistent results after disabling some optmization rules",
-      "labels": [
-        "type/bug",
-        "sig/planner",
-        "severity/major",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:38:45Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/57947",
-      "repo": "pingcap/tidb",
-      "number": 57947,
-      "title": "Wrong returned exception from tiflash when table has virtual column that's generated by no other columns",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:38:38Z",
-      "comment_count": 3,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/57852",
-      "repo": "pingcap/tidb",
-      "number": 57852,
-      "title": "TiFlash ELT function doesn't handle correctly when Nth argument's null",
-      "labels": [
-        "type/bug",
-        "sig/execution",
-        "severity/major",
-        "may-affects-5.4",
-        "may-affects-8.1",
-        "may-affects-8.5"
-      ],
-      "updated_at": "2026-12-15T13:38:34Z",
-      "comment_count": 5,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/ClickHouse/clickhouse-connect/issues/1472",
-      "repo": "ClickHouse/clickhouse-connect",
-      "number": 1472,
-      "title": "CI: the Cloud test gate in on_push.yml checks a secret that the Cloud job does not use",
-      "labels": [
-        "ci"
-      ],
-      "updated_at": "2026-12-15T02:43:50Z",
       "comment_count": 0,
       "has_comments": false
     },
@@ -1628,19 +678,6 @@
         "indexes"
       ],
       "updated_at": "2026-12-12T11:21:00Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/ClickHouse/clickhouse-rs/issues/619",
-      "repo": "ClickHouse/clickhouse-rs",
-      "number": 619,
-      "title": "Inserter: with insert_deduplication_token, only the first INSERT is stored, and commit() and end() report all rows",
-      "labels": [
-        "bug",
-        "queries"
-      ],
-      "updated_at": "2026-12-12T10:06:50Z",
       "comment_count": 0,
       "has_comments": false
     },
@@ -2086,20 +1123,6 @@
       "has_comments": true
     },
     {
-      "url": "https://github.com/ClickHouse/clickhouse-go/issues/2290",
-      "repo": "ClickHouse/clickhouse-go",
-      "number": 2290,
-      "title": "column: Decimal(P, S) with P 77 to 153 (ClickHouse 26.12) is read and written as 32 bytes: wrong rows, sometimes no error",
-      "labels": [
-        "bug",
-        "data-types",
-        "native-format"
-      ],
-      "updated_at": "2026-12-11T05:31:42Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
       "url": "https://github.com/ClickHouse/clickhouse-connect/issues/1434",
       "repo": "ClickHouse/clickhouse-connect",
       "number": 1434,
@@ -2137,20 +1160,6 @@
         "data-types"
       ],
       "updated_at": "2026-12-10T20:22:59Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/ClickHouse/ch-go/issues/1313",
-      "repo": "ClickHouse/ch-go",
-      "number": 1313,
-      "title": "ch.Parameters: a []byte, io.Reader, slice or map for a String parameter stores its fmt text (\"[97 98]\") with no error",
-      "labels": [
-        "bug",
-        "queries",
-        "native-protocol"
-      ],
-      "updated_at": "2026-12-10T20:18:02Z",
       "comment_count": 0,
       "has_comments": false
     },
@@ -3326,19 +2335,6 @@
       "has_comments": false
     },
     {
-      "url": "https://github.com/ClickHouse/clickhouse-connect/issues/303",
-      "repo": "ClickHouse/clickhouse-connect",
-      "number": 303,
-      "title": "Enable passing OTEL trace context to client's query methods",
-      "labels": [
-        "enhancement",
-        "api-diagnostics"
-      ],
-      "updated_at": "2026-12-05T16:39:06Z",
-      "comment_count": 4,
-      "has_comments": true
-    },
-    {
       "url": "https://github.com/ClickHouse/clickhouse-cpp/issues/650",
       "repo": "ClickHouse/clickhouse-cpp",
       "number": 650,
@@ -3364,20 +2360,6 @@
       "updated_at": "2026-12-05T16:23:49Z",
       "comment_count": 1,
       "has_comments": true
-    },
-    {
-      "url": "https://github.com/ClickHouse/clickhouse-connect/issues/1326",
-      "repo": "ClickHouse/clickhouse-connect",
-      "number": 1326,
-      "title": "Rust codec: insert into Nullable(Tuple(..., JSON, ...)) with str JSON values fails when a tuple row is None",
-      "labels": [
-        "bug",
-        "data-types",
-        "native-format"
-      ],
-      "updated_at": "2026-12-05T15:14:54Z",
-      "comment_count": 0,
-      "has_comments": false
     },
     {
       "url": "https://github.com/ClickHouse/clickhouse-cpp/issues/648",
@@ -4092,39 +3074,6 @@
       "has_comments": false
     },
     {
-      "url": "https://github.com/dolthub/dolt/issues/12585",
-      "repo": "dolthub/dolt",
-      "number": 12585,
-      "title": "WITH RECURSIVE with ORDER BY over the UNION inside the CTE fails with \"unable to sort: unable to find field with index 2 in row of 1 columns. This is a bug.\"",
-      "labels": [
-        "bug",
-        "sql",
-        "bad error message",
-        "analyzer",
-        "good repro",
-        "customer issue"
-      ],
-      "updated_at": "2026-11-23T18:55:21Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
-      "url": "https://github.com/dolthub/dolt/issues/12616",
-      "repo": "dolthub/dolt",
-      "number": 12616,
-      "title": "Unary minus and MOD on a DATE or DATETIME value give wrong numbers: -d is -2.0200229e+13 (MySQL -20200229), d MOD 100 is 0 (MySQL 29), dt MOD 100 is 0 (MySQL 56), -dt has wrong digits",
-      "labels": [
-        "bug",
-        "sql",
-        "good repro",
-        "customer issue",
-        "correctness"
-      ],
-      "updated_at": "2026-11-23T18:55:20Z",
-      "comment_count": 0,
-      "has_comments": false
-    },
-    {
       "url": "https://github.com/getredash/redash/issues/4207",
       "repo": "getredash/redash",
       "number": 4207,
@@ -4250,18 +3199,6 @@
       "updated_at": "2026-11-12T09:48:01Z",
       "comment_count": 1,
       "has_comments": true
-    },
-    {
-      "url": "https://github.com/chdb-io/chdb/issues/772",
-      "repo": "chdb-io/chdb",
-      "number": 772,
-      "title": "A user column named __orig_row_num__ breaks assign/filter/tail on a CSV source",
-      "labels": [
-        "bug"
-      ],
-      "updated_at": "2026-11-11T20:12:57Z",
-      "comment_count": 0,
-      "has_comments": false
     },
     {
       "url": "https://github.com/chdb-io/chdb/issues/762",
@@ -4413,18 +3350,6 @@
       ],
       "updated_at": "2026-10-28T01:34:21Z",
       "comment_count": 2,
-      "has_comments": true
-    },
-    {
-      "url": "https://github.com/typesense/typesense/issues/3004",
-      "repo": "typesense/typesense",
-      "number": 3004,
-      "title": "XLM-RoBERTa tokenizer silently truncates input to 128 tokens, ignoring the model's own max_seq_length (512)",
-      "labels": [
-        "bug"
-      ],
-      "updated_at": "2026-10-27T19:33:41Z",
-      "comment_count": 8,
       "has_comments": true
     },
     {
@@ -5154,6 +4079,15 @@
   ],
   "rejects": [
     {
+      "url": "https://github.com/ClickHouse/clickhouse-rs/issues/617",
+      "updated_at": "2026-12-15T16:06:47Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
       "url": "https://github.com/ClickHouse/clickhouse-rs/issues/624",
       "updated_at": "2026-12-14T11:18:39Z",
       "failed_checks": [
@@ -5819,15 +4753,6 @@
       ]
     },
     {
-      "url": "https://github.com/ClickHouse/ch-go/issues/1137",
-      "updated_at": "2026-11-20T07:11:13Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
       "url": "https://github.com/ClickHouse/clickhouse-cpp/issues/681",
       "updated_at": "2026-12-14T10:22:38Z",
       "failed_checks": [
@@ -6276,6 +5201,15 @@
       ]
     },
     {
+      "url": "https://github.com/ClickHouse/clickhouse-connect/issues/1414",
+      "updated_at": "2026-12-15T12:14:07Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
       "url": "https://github.com/ClickHouse/clickhouse-connect/issues/1403",
       "updated_at": "2026-12-09T23:27:42Z",
       "failed_checks": [
@@ -6402,17 +5336,8 @@
       ]
     },
     {
-      "url": "https://github.com/ClickHouse/clickhouse-connect/issues/1328",
-      "updated_at": "2026-12-05T16:55:50Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/ClickHouse/clickhouse-connect/issues/1327",
-      "updated_at": "2026-12-05T16:08:37Z",
+      "url": "https://github.com/ClickHouse/clickhouse-go/issues/2339",
+      "updated_at": "2026-12-15T12:22:08Z",
       "failed_checks": [
         "no-open-linked-pr",
         "maintainer-response-sample",
@@ -6611,6 +5536,65 @@
       ]
     },
     {
+      "url": "https://github.com/etcd-io/etcd/issues/22440",
+      "updated_at": "2026-12-16T00:10:49Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/etcd-io/etcd/issues/23093",
+      "updated_at": "2026-12-15T23:57:10Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/etcd-io/etcd/issues/23094",
+      "updated_at": "2026-12-15T23:57:03Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/etcd-io/etcd/issues/23095",
+      "updated_at": "2026-12-15T23:56:54Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/etcd-io/etcd/issues/23144",
+      "updated_at": "2026-12-15T23:33:57Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/etcd-io/etcd/issues/22889",
+      "updated_at": "2026-12-15T18:29:01Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
       "url": "https://github.com/etcd-io/etcd/issues/22895",
       "updated_at": "2026-12-13T16:19:26Z",
       "failed_checks": [
@@ -6738,15 +5722,6 @@
     {
       "url": "https://github.com/etcd-io/etcd/issues/22389",
       "updated_at": "2026-12-07T10:15:09Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/chdb-io/chdb/issues/724",
-      "updated_at": "2026-12-11T04:51:11Z",
       "failed_checks": [
         "no-open-linked-pr",
         "maintainer-response-sample",
@@ -7675,6 +6650,128 @@
       ]
     },
     {
+      "url": "https://github.com/pingcap/tidb/issues/74793",
+      "updated_at": "2026-12-16T02:37:55Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74418",
+      "updated_at": "2026-12-16T01:47:11Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/73424",
+      "updated_at": "2026-12-16T00:16:09Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74792",
+      "updated_at": "2026-12-16T00:16:06Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/73499",
+      "updated_at": "2026-12-16T00:16:01Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/73418",
+      "updated_at": "2026-12-16T00:06:13Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74791",
+      "updated_at": "2026-12-15T21:43:53Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/67358",
+      "updated_at": "2026-12-15T20:28:31Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/28366",
+      "updated_at": "2026-12-16T02:32:20Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/27692",
+      "updated_at": "2026-12-16T01:33:03Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/28365",
+      "updated_at": "2026-12-15T22:29:03Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/25569",
+      "updated_at": "2026-12-15T21:37:22Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/28359",
+      "updated_at": "2026-12-15T21:23:48Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
       "url": "https://github.com/dragonflydb/dragonfly/issues/8217",
       "updated_at": "2026-12-10T01:38:37Z",
       "failed_checks": [
@@ -7940,6 +7037,15 @@
       ]
     },
     {
+      "url": "https://github.com/typesense/typesense/issues/1679",
+      "updated_at": "2026-12-15T16:23:07Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
       "url": "https://github.com/typesense/typesense/issues/3032",
       "updated_at": "2026-12-12T15:25:14Z",
       "failed_checks": [
@@ -8197,6 +7303,24 @@
         "no-open-linked-pr",
         "maintainer-response-sample",
         "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/dolthub/dolt/issues/10021",
+      "updated_at": "2026-12-15T20:58:13Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/dolthub/dolt/issues/2172",
+      "updated_at": "2026-12-15T19:20:24Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "good-first-issue-label",
+        "no-abandoned-attempts"
       ]
     },
     {
@@ -8865,6 +7989,24 @@
       ]
     },
     {
+      "url": "https://github.com/googleapis/mcp-toolbox/issues/4805",
+      "updated_at": "2026-12-15T22:12:41Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/googleapis/mcp-toolbox/issues/1237",
+      "updated_at": "2026-12-15T19:02:16Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
       "url": "https://github.com/googleapis/mcp-toolbox/issues/4355",
       "updated_at": "2026-12-11T06:08:01Z",
       "failed_checks": [
@@ -9418,11 +8560,14 @@
       ]
     },
     {
-      "url": "https://github.com/quickwit-oss/quickwit/issues/3205",
-      "updated_at": "2026-11-02T14:32:38Z",
+      "url": "https://github.com/o19s/quepid/issues/644",
+      "updated_at": "2026-12-15T18:24:16Z",
       "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample"
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "not-support-request",
+        "has-triage-label",
+        "good-first-issue-label"
       ]
     },
     {
@@ -9845,8 +8990,8 @@
       ]
     },
     {
-      "url": "https://github.com/ClickHouse/clickhouse-go/issues/2342",
-      "updated_at": "2026-12-15T17:43:46Z",
+      "url": "https://github.com/ClickHouse/clickhouse-go/issues/2023",
+      "updated_at": "2026-12-16T09:03:21Z",
       "failed_checks": [
         "no-open-linked-pr",
         "maintainer-response-sample",
@@ -9854,8 +8999,17 @@
       ]
     },
     {
-      "url": "https://github.com/ClickHouse/clickhouse-go/issues/2339",
-      "updated_at": "2026-12-15T12:22:08Z",
+      "url": "https://github.com/sharkdp/fd/issues/2262",
+      "updated_at": "2026-12-16T11:53:25Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74836",
+      "updated_at": "2026-12-16T15:14:49Z",
       "failed_checks": [
         "no-open-linked-pr",
         "maintainer-response-sample",
@@ -9863,8 +9017,8 @@
       ]
     },
     {
-      "url": "https://github.com/etcd-io/etcd/issues/22440",
-      "updated_at": "2026-12-16T00:10:49Z",
+      "url": "https://github.com/pingcap/tidb/issues/74022",
+      "updated_at": "2026-12-16T11:02:08Z",
       "failed_checks": [
         "no-open-linked-pr",
         "maintainer-response-sample",
@@ -9872,8 +9026,111 @@
       ]
     },
     {
-      "url": "https://github.com/etcd-io/etcd/issues/23144",
-      "updated_at": "2026-12-15T23:33:57Z",
+      "url": "https://github.com/pingcap/tidb/issues/73437",
+      "updated_at": "2026-12-16T10:02:08Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74822",
+      "updated_at": "2026-12-16T10:01:04Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74821",
+      "updated_at": "2026-12-16T10:01:00Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74820",
+      "updated_at": "2026-12-16T10:00:53Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/69622",
+      "updated_at": "2026-12-16T09:28:32Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "good-first-issue-label",
+        "no-abandoned-attempts"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/72663",
+      "updated_at": "2026-12-16T08:44:57Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74805",
+      "updated_at": "2026-12-16T07:05:05Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74802",
+      "updated_at": "2026-12-16T06:06:50Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/74797",
+      "updated_at": "2026-12-16T04:03:24Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/pingcap/tidb/issues/69833",
+      "updated_at": "2026-12-16T03:42:16Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/28395",
+      "updated_at": "2026-12-16T16:48:44Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/28392",
+      "updated_at": "2026-12-16T15:34:11Z",
       "failed_checks": [
         "no-open-linked-pr",
         "maintainer-response-sample",
@@ -9882,10 +9139,152 @@
       ]
     },
     {
-      "url": "https://github.com/etcd-io/etcd/issues/22889",
-      "updated_at": "2026-12-15T18:29:01Z",
+      "url": "https://github.com/apache/datafusion/issues/28297",
+      "updated_at": "2026-12-16T14:48:47Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "not-support-request",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/28387",
+      "updated_at": "2026-12-16T14:22:57Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/28385",
+      "updated_at": "2026-12-16T12:36:55Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/27836",
+      "updated_at": "2026-12-16T12:26:30Z",
       "failed_checks": [
         "no-open-linked-pr",
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/28383",
+      "updated_at": "2026-12-16T11:56:25Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/16886",
+      "updated_at": "2026-12-16T10:17:37Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "good-first-issue-label",
+        "no-abandoned-attempts"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/28274",
+      "updated_at": "2026-12-16T02:57:25Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/datafusion/issues/28273",
+      "updated_at": "2026-12-16T02:57:23Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/dragonflydb/dragonfly/issues/8986",
+      "updated_at": "2026-12-16T13:31:44Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "has-triage-label",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/getredash/redash/issues/6447",
+      "updated_at": "2026-12-16T17:01:21Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "not-support-request",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/ClickHouse/ch-go/issues/1313",
+      "updated_at": "2026-12-16T14:57:59Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/ClickHouse/clickhouse-connect/issues/1472",
+      "updated_at": "2026-12-16T14:57:19Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/ClickHouse/clickhouse-connect/issues/1480",
+      "updated_at": "2026-12-16T07:55:39Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/ClickHouse/clickhouse-go/issues/2290",
+      "updated_at": "2026-12-16T14:58:00Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/ClickHouse/clickhouse-go/issues/2342",
+      "updated_at": "2026-12-16T07:20:54Z",
+      "failed_checks": [
+        "no-open-linked-pr",
+        "maintainer-response-sample",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/etcd-io/etcd/issues/23138",
+      "updated_at": "2026-12-16T16:22:21Z",
+      "failed_checks": [
         "maintainer-response-sample",
         "has-triage-label",
         "good-first-issue-label"
@@ -9893,704 +9292,59 @@
     },
     {
       "url": "https://github.com/etcd-io/etcd/issues/23139",
-      "updated_at": "2026-12-15T06:59:12Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/etcd-io/etcd/issues/23138",
-      "updated_at": "2026-12-15T06:59:07Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/74418",
-      "updated_at": "2026-12-16T01:47:11Z",
+      "updated_at": "2026-12-16T06:03:56Z",
       "failed_checks": [
         "no-open-linked-pr",
         "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/74793",
-      "updated_at": "2026-12-16T02:37:55Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/73424",
-      "updated_at": "2026-12-16T00:16:09Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/74792",
-      "updated_at": "2026-12-16T00:16:06Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/73499",
-      "updated_at": "2026-12-16T00:16:01Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/74791",
-      "updated_at": "2026-12-15T21:43:53Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/67358",
-      "updated_at": "2026-12-15T20:28:31Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/40014",
-      "updated_at": "2026-12-15T14:04:11Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/56504",
-      "updated_at": "2026-12-15T13:59:03Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/56811",
-      "updated_at": "2026-12-15T13:58:59Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/57449",
-      "updated_at": "2026-12-15T13:57:58Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/53958",
-      "updated_at": "2026-12-15T13:57:08Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/61342",
-      "updated_at": "2026-12-15T13:56:32Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/60515",
-      "updated_at": "2026-12-15T13:49:29Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/52445",
-      "updated_at": "2026-12-15T13:48:21Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/59340",
-      "updated_at": "2026-12-15T13:44:58Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/61418",
-      "updated_at": "2026-12-15T13:44:47Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/58002",
-      "updated_at": "2026-12-15T13:42:50Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/52934",
-      "updated_at": "2026-12-15T13:39:21Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/28366",
-      "updated_at": "2026-12-16T02:32:20Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/27692",
-      "updated_at": "2026-12-16T01:33:03Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/28365",
-      "updated_at": "2026-12-15T22:29:03Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/25569",
-      "updated_at": "2026-12-15T21:37:22Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/28359",
-      "updated_at": "2026-12-15T21:23:48Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/28204",
-      "updated_at": "2026-12-15T19:46:18Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/24288",
-      "updated_at": "2026-12-15T19:44:26Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/5693",
-      "updated_at": "2026-12-15T19:36:57Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/16788",
-      "updated_at": "2026-12-15T19:36:48Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/25421",
-      "updated_at": "2026-12-15T19:13:43Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/28354",
-      "updated_at": "2026-12-15T19:09:03Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/13774",
-      "updated_at": "2026-12-15T18:55:16Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/18489",
-      "updated_at": "2026-12-15T18:38:06Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/26903",
-      "updated_at": "2026-12-15T18:03:53Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/332",
-      "updated_at": "2026-12-15T18:02:05Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/17895",
-      "updated_at": "2026-12-15T18:02:04Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "not-support-request",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/23386",
-      "updated_at": "2026-12-15T18:01:56Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/25499",
-      "updated_at": "2026-12-15T18:01:53Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/16303",
-      "updated_at": "2026-12-15T18:01:51Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/28349",
-      "updated_at": "2026-12-15T18:01:45Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/14810",
-      "updated_at": "2026-12-15T18:01:44Z",
-      "failed_checks": [
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/23796",
-      "updated_at": "2026-12-15T18:01:35Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/8783",
-      "updated_at": "2026-12-15T18:01:31Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/28357",
-      "updated_at": "2026-12-15T18:00:23Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/17498",
-      "updated_at": "2026-12-15T17:28:21Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/25901",
-      "updated_at": "2026-12-15T17:19:59Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/28279",
-      "updated_at": "2026-12-15T17:17:59Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/19795",
-      "updated_at": "2026-12-15T16:55:07Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/20135",
-      "updated_at": "2026-12-15T16:45:23Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/22517",
-      "updated_at": "2026-12-15T16:45:21Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/27162",
-      "updated_at": "2026-12-15T16:45:18Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/25610",
-      "updated_at": "2026-12-15T16:45:15Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "bounded-newcomer-scope",
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/8227",
-      "updated_at": "2026-12-15T16:45:12Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/25253",
-      "updated_at": "2026-12-15T16:45:11Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/typesense/typesense/issues/1679",
-      "updated_at": "2026-12-15T16:23:07Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/dolthub/dolt/issues/10021",
-      "updated_at": "2026-12-15T20:58:13Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/dolthub/dolt/issues/2172",
-      "updated_at": "2026-12-15T19:20:24Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "good-first-issue-label",
-        "no-abandoned-attempts"
-      ]
-    },
-    {
-      "url": "https://github.com/ClickHouse/clickhouse-rs/issues/617",
-      "updated_at": "2026-12-15T16:06:47Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/ClickHouse/clickhouse-connect/issues/1414",
-      "updated_at": "2026-12-15T12:14:07Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/etcd-io/etcd/issues/23093",
-      "updated_at": "2026-12-15T23:57:10Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/etcd-io/etcd/issues/23094",
-      "updated_at": "2026-12-15T23:57:03Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/etcd-io/etcd/issues/23095",
-      "updated_at": "2026-12-15T23:56:54Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/73418",
-      "updated_at": "2026-12-16T00:06:13Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/pingcap/tidb/issues/74731",
-      "updated_at": "2026-12-15T16:44:44Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/28294",
-      "updated_at": "2026-12-15T19:36:54Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "has-triage-label",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/apache/datafusion/issues/27330",
-      "updated_at": "2026-12-15T19:34:02Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
         "has-triage-label",
         "good-first-issue-label"
       ]
     },
     {
       "url": "https://github.com/apache/datafusion/issues/5492",
-      "updated_at": "2026-12-15T18:59:58Z",
+      "updated_at": "2026-12-16T16:07:11Z",
       "failed_checks": [
         "no-open-linked-pr",
+        "maintainer-response-sample",
         "bounded-newcomer-scope",
         "good-first-issue-label",
         "no-abandoned-attempts"
       ]
     },
     {
-      "url": "https://github.com/apache/datafusion/issues/26901",
-      "updated_at": "2026-12-15T18:29:10Z",
+      "url": "https://github.com/apache/datafusion/issues/16788",
+      "updated_at": "2026-12-16T13:14:26Z",
       "failed_checks": [
-        "no-open-linked-pr",
         "maintainer-response-sample",
         "bounded-newcomer-scope",
-        "has-triage-label",
         "good-first-issue-label"
       ]
     },
     {
-      "url": "https://github.com/apache/datafusion/issues/28314",
-      "updated_at": "2026-12-15T16:55:22Z",
+      "url": "https://github.com/apache/datafusion/issues/28354",
+      "updated_at": "2026-12-16T06:34:52Z",
+      "failed_checks": [
+        "maintainer-response-sample",
+        "bounded-newcomer-scope",
+        "good-first-issue-label"
+      ]
+    },
+    {
+      "url": "https://github.com/dolthub/dolt/issues/12953",
+      "updated_at": "2026-12-16T14:17:42Z",
       "failed_checks": [
         "no-open-linked-pr",
         "maintainer-response-sample",
-        "bounded-newcomer-scope",
         "good-first-issue-label"
       ]
     },
     {
       "url": "https://github.com/googleapis/mcp-toolbox/issues/363",
-      "updated_at": "2026-12-16T02:32:51Z",
+      "updated_at": "2026-12-16T14:53:46Z",
       "failed_checks": [
         "maintainer-response-sample",
         "bounded-newcomer-scope",
         "not-support-request",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/googleapis/mcp-toolbox/issues/4805",
-      "updated_at": "2026-12-15T22:12:41Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/googleapis/mcp-toolbox/issues/1237",
-      "updated_at": "2026-12-15T19:02:16Z",
-      "failed_checks": [
-        "no-open-linked-pr",
-        "maintainer-response-sample",
-        "good-first-issue-label"
-      ]
-    },
-    {
-      "url": "https://github.com/o19s/quepid/issues/644",
-      "updated_at": "2026-12-15T18:24:16Z",
-      "failed_checks": [
-        "maintainer-response-sample",
-        "bounded-newcomer-scope",
-        "not-support-request",
-        "has-triage-label",
         "good-first-issue-label"
       ]
     }
