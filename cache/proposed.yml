@@ -64,3 +64,4 @@ proposed:
 - prest/prest
 - apache/kvrocks
 - slatedb/slatedb
+- embeddings-benchmark/mteb
