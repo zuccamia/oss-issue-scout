@@ -65,3 +65,4 @@ proposed:
 - apache/kvrocks
 - slatedb/slatedb
 - embeddings-benchmark/mteb
+- biomejs/gritql
