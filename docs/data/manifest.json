@@ -1,6 +1,11 @@
 {
   "dates": [
     {
+      "date": "2026-12-18",
+      "accept_count": 278,
+      "top_url": "https://github.com/pingcap/tidb/issues/74623"
+    },
+    {
       "date": "2026-12-17",
       "accept_count": 305,
       "top_url": "https://github.com/dragonflydb/dragonfly/issues/8994"
