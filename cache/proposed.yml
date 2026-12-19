@@ -67,3 +67,4 @@ proposed:
 - embeddings-benchmark/mteb
 - biomejs/gritql
 - Kinto/kinto
+- storj/storj
