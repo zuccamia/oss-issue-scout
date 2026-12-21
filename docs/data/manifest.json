@@ -1,6 +1,11 @@
 {
   "dates": [
     {
+      "date": "2026-12-21",
+      "accept_count": 243,
+      "top_url": "https://github.com/ClickHouse/clickhouse-go/issues/2367"
+    },
+    {
       "date": "2026-12-20",
       "accept_count": 252,
       "top_url": "https://github.com/ClickHouse/clickhouse-go/issues/2367"
