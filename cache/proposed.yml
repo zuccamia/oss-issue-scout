@@ -70,3 +70,4 @@ proposed:
 - storj/storj
 - roapi/roapi
 - langroid/langroid
+- eclipse-zenoh/zenoh
