@@ -71,3 +71,4 @@ proposed:
 - roapi/roapi
 - langroid/langroid
 - eclipse-zenoh/zenoh
+- dosco/deeporg
