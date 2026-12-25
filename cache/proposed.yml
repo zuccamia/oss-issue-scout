@@ -73,3 +73,4 @@ proposed:
 - eclipse-zenoh/zenoh
 - dosco/deeporg
 - man-group/ArcticDB
+- morphik-org/morphik-core
