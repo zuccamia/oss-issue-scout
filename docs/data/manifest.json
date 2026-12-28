@@ -1,6 +1,11 @@
 {
   "dates": [
     {
+      "date": "2026-12-28",
+      "accept_count": 300,
+      "top_url": "https://github.com/pingcap/tidb/issues/75638"
+    },
+    {
       "date": "2026-12-27",
       "accept_count": 279,
       "top_url": "https://github.com/apache/datafusion/issues/28807"
