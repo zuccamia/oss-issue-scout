@@ -79,3 +79,4 @@ proposed:
 - oceanbase/miniob
 - auula/urnadb
 - ShayanAbbas1/dbdelve
+- datazip-inc/olake-go
